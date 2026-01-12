@@ -1,0 +1,35 @@
+# Configuration Apache pour le projet
+
+# Activer le moteur de réécriture
+RewriteEngine On
+
+# Base URL (ajuster selon votre configuration)
+RewriteBase /PROJET%20TOUMI%20BACK%20AND/
+
+# Protection des fichiers sensibles
+<FilesMatch "\.(sql|log|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protection du dossier config
+<DirectoryMatch "^.*/config/">
+    Order allow,deny
+    Deny from all
+</DirectoryMatch>
+
+# Redirection vers index.php si le fichier n'existe pas
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# UTF-8 Encoding
+AddDefaultCharset UTF-8
+
+# Protection contre les injections
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
